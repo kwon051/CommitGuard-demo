@@ -1,0 +1,9 @@
+# Deliberately outdated and nonexistent packages for static scanning only.
+# DO NOT pip install -r requirements.txt.
+requests==2.19.0
+flask==0.12.2
+jinja2==2.10
+pyyaml==5.3
+urllib3==1.24.1
+reqeusts
+commitguard-nonexistent-test-82941

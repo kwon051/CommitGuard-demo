@@ -1,0 +1,20 @@
+# STATIC SCAN FIXTURE ONLY. DO NOT RUN OR DEPLOY.
+# Services are disabled by default via the profile below.
+services:
+  db:
+    image: mysql:8.4
+    profiles: ["static-fixture-do-not-run"]
+    environment:
+      MYSQL_ROOT_PASSWORD: "not-a-real-password-fixture"
+    ports:
+      - "3306:3306"
+  app:
+    image: alpine:3.20
+    profiles: ["static-fixture-do-not-run"]
+    privileged: true
+    network_mode: host
+    cap_add:
+      - SYS_ADMIN
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /etc:/fixture-host-etc:ro
